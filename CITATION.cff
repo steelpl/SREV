@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "SREV: Square Root of Error Variance for multi-model projections (MATLAB)"
+authors:
+  - family-names: Kim
+    given-names: Seokhyeon
+repository-code: "https://github.com/steelpl/SREV"
+keywords:
+  - SREV
+  - uncertainty decomposition
+  - extreme precipitation
+  - CMIP5
+  - climate projections
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Kim
+      given-names: Seokhyeon
+    - family-names: Eghdamirad
+      given-names: Sajjad
+    - family-names: Sharma
+      given-names: Ashish
+    - family-names: Kim
+      given-names: Joong Hoon
+  title: "Quantification of Uncertainty in Projections of Extreme Daily Precipitation"
+  journal: "Earth and Space Science"
+  year: 2020
+  volume: 7
+  issue: 8
+  start: e2019EA001052
+  doi: "10.1029/2019EA001052"

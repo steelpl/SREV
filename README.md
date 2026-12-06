@@ -14,6 +14,26 @@ percentile and splits it into **model**, **scenario** and **ensemble**
 uncertainty vary with magnitude, so extremes (P95 to P100) and the mean
 can be compared directly.
 
+## About the paper
+
+Kim et al. (2020) applied SREV to 45 CMIP5 daily precipitation
+projections (5 GCMs x 3 RCPs x 3 ensemble members, 2006 to 2100,
+regridded to 2.5 deg) and assessed uncertainty in the 95th, 99th, 99.9th
+and 100th percentiles over global land. Two findings motivate the
+percentile-based approach:
+
+- Relative uncertainty is higher in dry regions (e.g. the Sahara, the
+  Middle East, parts of Australia) than in wet regions, and depends on
+  the region rather than on the amount of mean precipitation.
+- Scenario and ensemble (initialisation) components contribute more to
+  the uncertainty of the maximum daily precipitation than to that of
+  mean or less extreme precipitation, where the model component
+  dominates.
+
+The SREV metric was introduced by Woldemeskel et al. (2012) for monthly
+CMIP3 projections and extended in Woldemeskel et al. (2014, 2016) and
+Eghdamirad et al. (2016).
+
 The original analysis code was not available; this is a fresh
 implementation from Section 2.2 of the R2 manuscript, verified against
 the equations (see `docs/METHOD.md` and `tests/`).
@@ -111,3 +131,64 @@ Implementation choices where the manuscript is not explicit
 no-interaction assumption, and the effect of sampling noise on every
 component are documented in `docs/METHOD.md`. Open items are in
 `TODO.md`.
+
+## Citation
+
+If you use this code, please cite the paper:
+
+> Kim, S., Eghdamirad, S., Sharma, A., and Kim, J. H. (2020).
+> Quantification of uncertainty in projections of extreme daily
+> precipitation. *Earth and Space Science*, 7(8), e2019EA001052.
+> https://doi.org/10.1029/2019EA001052
+
+```bibtex
+@article{Kim2020SREV,
+  author  = {Kim, Seokhyeon and Eghdamirad, Sajjad and Sharma, Ashish and Kim, Joong Hoon},
+  title   = {Quantification of Uncertainty in Projections of Extreme Daily Precipitation},
+  journal = {Earth and Space Science},
+  year    = {2020},
+  volume  = {7},
+  number  = {8},
+  pages   = {e2019EA001052},
+  doi     = {10.1029/2019EA001052}
+}
+```
+
+and the original SREV method:
+
+> Woldemeskel, F. M., Sharma, A., Sivakumar, B., and Mehrotra, R.
+> (2012). An error estimation method for precipitation and temperature
+> projections for future climates. *Journal of Geophysical Research:
+> Atmospheres*, 117. https://doi.org/10.1029/2012JD018062
+
+```bibtex
+@article{Woldemeskel2012SREV,
+  author  = {Woldemeskel, F. M. and Sharma, A. and Sivakumar, B. and Mehrotra, R.},
+  title   = {An Error Estimation Method for Precipitation and Temperature Projections for Future Climates},
+  journal = {Journal of Geophysical Research: Atmospheres},
+  year    = {2012},
+  volume  = {117},
+  doi     = {10.1029/2012JD018062}
+}
+```
+
+Related references cited in `docs/METHOD.md`:
+
+- Woldemeskel, F. M., Sharma, A., Sivakumar, B., and Mehrotra, R.
+  (2014). A framework to quantify GCM uncertainties for use in impact
+  assessment studies. *Journal of Hydrology*, 519, 1453-1465.
+  https://doi.org/10.1016/j.jhydrol.2014.09.025
+- Woldemeskel, F. M., Sharma, A., Sivakumar, B., and Mehrotra, R.
+  (2016). Quantification of precipitation and temperature uncertainties
+  simulated by CMIP3 and CMIP5 models. *Journal of Geophysical Research:
+  Atmospheres*, 121(1), 3-17. https://doi.org/10.1002/2015JD023719
+- Eghdamirad, S., Johnson, F., Woldemeskel, F., and Sharma, A. (2016).
+  Quantifying the sources of uncertainty in upper air climate variables.
+  *Journal of Geophysical Research: Atmospheres*, 121(8), 3859-3874.
+  https://doi.org/10.1002/2015JD024341
+- Jones, P. W. (1999). First- and second-order conservative remapping
+  schemes for grids in spherical coordinates. *Monthly Weather Review*,
+  127(9), 2204-2210.
+
+GitHub also reads `CITATION.cff` for the "Cite this repository" button.
+
