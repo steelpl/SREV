@@ -192,3 +192,7 @@ Related references cited in `docs/METHOD.md`:
 
 GitHub also reads `CITATION.cff` for the "Cite this repository" button.
 
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
