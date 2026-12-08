@@ -82,7 +82,7 @@ save(fullfile(outDir, 'example2_results.mat'), 'lat', 'lon', 'pct', 'R', 'Rmean'
 
 %% Figure in the layout of Figure 1 (left: mean, right: relative total SREV)
 try
-    fig = figure('Visible', 'off', 'Position', [100 100 900 900]);
+    fig = figure('Visible', figure_visibility(), 'Position', [100 100 900 900]);
     for p = 1:nP
         subplot(nP, 2, 2 * p - 1);
         imagesc(lon, lat, squeeze(R.mean(p, :, :))); axis xy; colorbar;

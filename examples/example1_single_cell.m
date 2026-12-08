@@ -67,7 +67,7 @@ years = 2006:(2006 + nY - 1);
 
 %% Figure (skipped with a warning where no graphics backend is available)
 try
-fig = figure('Visible', 'off', 'Position', [100 100 1000 850]);
+fig = figure('Visible', figure_visibility(), 'Position', [100 100 1000 850]);
 
 pos = {[0.07 0.57 0.36 0.36], [0.55 0.57 0.40 0.36], [0.07 0.08 0.36 0.36], [0.53 0.08 0.40 0.36]};
 axes('Position', pos{1});

@@ -1,5 +1,7 @@
 # SREV: Square Root of Error Variance for multi-model projections
 
+[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=steelpl/SREV&file=examples/example1_single_cell.m)
+
 MATLAB code for the Square Root of Error Variance (SREV) uncertainty
 decomposition used in
 
@@ -40,6 +42,26 @@ the equations (see `docs/METHOD.md` and `tests/`).
 
 ## Quick start
 
+**In the browser (no installation).** Click **Open in MATLAB Online**
+above, sign in with a MathWorks account (a free account is enough) and
+accept the clone into MATLAB Drive. `examples/example1_single_cell.m`
+opens; press **Run**. It takes about 20 s and shows the figure below;
+`examples/example2_grid.m` takes about 30 s. The free basic version of
+MATLAB Online allows 20 hours per month, 15 minutes of continuous
+computation and a 15-minute idle timeout, which these examples fit
+easily.
+
+**In a local MATLAB (R2016b or later).** Clone or download the
+repository and run
+
+```matlab
+run('examples/example1_single_cell.m')
+run('examples/example2_grid.m')
+addpath('tests'); run_tests
+```
+
+**In your own code:**
+
 ```matlab
 addpath('src');
 
@@ -68,8 +90,15 @@ call `srev_components(X)` once; every output field is then
 | `srev_to_timeseries` | Assign SREV to every time step through its percentile |
 | `srev_area_mean` | cos(latitude)-weighted regional mean with a mask |
 
-No toolbox is required. Tested with GNU Octave 8.4; written for MATLAB
-R2016b or later (implicit expansion).
+## Requirements
+
+Base MATLAB only (R2016b or later, for implicit expansion); no toolbox.
+`matlab.codetools.requiredFilesAndProducts` on both examples and the
+tests lists MATLAB alone. Percentiles use `srev_quantile`, a short
+implementation of the `prctile` definition, so the Statistics and
+Machine Learning Toolbox is not needed. GNU Octave 8.4 also runs
+everything (its random numbers differ, so the synthetic example values
+differ slightly from those below).
 
 ## Examples (`examples/`)
 
@@ -84,16 +113,16 @@ their SREV.
 
 ```
 Stat     Mean(mm)    relM    relS    relE    relT |   M(%)   S(%)   E(%)
-P95         17.43   0.528   0.085   0.014   0.535 |   97.4    2.5    0.1
-P99         37.67   0.378   0.109   0.018   0.393 |   92.2    7.6    0.2
-P99.9       71.45   0.314   0.136   0.036   0.345 |   83.2   15.7    1.1
-P100       143.03   0.257   0.229   0.167   0.383 |   45.1   35.9   19.1
-Mean         3.23   0.634   0.082   0.012   0.640 |   98.3    1.6    0.0
+P95         17.35   0.527   0.081   0.017   0.533 |   97.6    2.3    0.1
+P99         37.56   0.382   0.105   0.022   0.397 |   92.7    7.0    0.3
+P99.9       71.97   0.317   0.127   0.041   0.344 |   84.9   13.7    1.4
+P100       150.47   0.337   0.232   0.170   0.443 |   57.8   27.5   14.7
+Mean         3.22   0.637   0.081   0.016   0.642 |   98.3    1.6    0.1
 ```
 
-The ensemble members here differ only by random seed, so the ensemble
-share at P100 (19 percent) is sampling noise of the maximum. See
-`docs/METHOD.md`, Section 3.2.
+(MATLAB R2025b.) The ensemble members here differ only by random seed,
+so the ensemble share at P100 (15 percent) is sampling noise of the
+maximum. See `docs/METHOD.md`, Section 3.2.
 
 ![Example 1](docs/figures/example1_single_cell.png)
 
@@ -103,7 +132,7 @@ regional aggregation with `srev_area_mean`.
 
 ![Example 2](docs/figures/example2_grid.png)
 
-## Tests
+## Tests and checks
 
 ```matlab
 addpath('tests'); run_tests
@@ -113,6 +142,18 @@ addpath('tests'); run_tests
 standard deviation of its effect), literal loops over Eqs. (1)-(3),
 trailing-dimension consistency, the `prctile` definition and the
 time-series mapping.
+
+Checks on MATLAB R2025b Update 5 (Windows), 8 December 2026:
+
+| Check | Result |
+|---|---|
+| `run_tests` | 11 of 11 passed, 0.5 s |
+| `srev_quantile` vs `prctile` (450 random cases with ties, NaN, n = 1 to 34675) | max abs difference 1.1e-14 |
+| `requiredFilesAndProducts` (both examples and tests) | MATLAB only |
+| `example1_single_cell` (95 years, 45 series) | 20.5 s |
+| `example2_grid` (160 cells, 30 years) | 31.1 s |
+
+The same tests pass in GNU Octave 8.4.
 
 ## Using CMIP data
 

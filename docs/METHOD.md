@@ -94,7 +94,8 @@ expressions. Two consequences:
 - For P100 the noise is large, because a 95-year maximum is a single
   order statistic. In `examples/example1_single_cell.m` the ensemble
   members differ only by random seed (no initialisation effect), yet the
-  ensemble share rises from 0.1 percent at P95 to 19 percent at P100.
+  ensemble share rises from 0.1 percent at P95 to 15 percent at P100
+  (MATLAB R2025b; 19 percent with the Octave random stream).
   Part of the higher scenario and ensemble uncertainty at P100 reported
   in the paper may therefore be sampling noise rather than a scenario or
   initialisation signal. Separating the two needs a noise estimate, for
