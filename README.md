@@ -2,6 +2,15 @@
 
 [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=steelpl/SREV&file=examples/example1_single_cell.m)
 
+![SREV in three steps: 45 projections disagree, measure their spread at each percentile, split the spread into model, scenario and ensemble shares](docs/figures/srev_banner.png)
+
+*SREV in three steps, on the synthetic example: (1) 5 models x 3 scenarios
+x 3 members give 45 different projections; (2) their spread is measured at
+each percentile of daily rainfall; (3) the spread is split into model,
+scenario and ensemble shares. Towards the maximum, the scenario and
+ensemble shares grow (here the ensemble share is mostly sampling noise of
+the maximum; see `docs/METHOD.md`). Drawn by `docs/make_banner.m`.*
+
 MATLAB code for the Square Root of Error Variance (SREV) uncertainty
 decomposition used in
 
